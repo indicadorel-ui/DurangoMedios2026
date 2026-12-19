@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis Mediático de Durango 2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Google Sans & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js & chartjs-plugin-datalabels -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            pri: '#FF0000',
+            'pri-hover': '#FF0000',
+            'bg-main': '#ffffff',
+            'bg-alt': '#18181B',
+            'card': '#202024',
+            'card-alt': '#27272A',
+            'border-dark': '#3F3F46',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Google Sans', 'Plus Jakarta Sans', sans-serif;
+      background-color: #ffffff;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Slide transitions */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .slide.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dark neutral scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffffff;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF0000;
+    }
+
+    /* Card elevation */
+    .exec-card {
+      background-color: #ffffff;
+      border: 1px solid #cecece;
+      box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    .exec-card-alt {
+      background-color: #27272A;
+      border: 1px solid #3F3F46;
+    }
+
+    /* Progress bar */
+    .progress-fill {
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* PRI Red Buttons */
+    .btn-pri {
+      background-color: #FF0000;
+      color: #FFFFFF;
+      border: 1px solid #FF0000;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-pri:hover:not(:disabled) {
+      background-color: #FF0000;
+      border-color: #FF0000;
+      box-shadow: 0 4px 16px -2px rgba(217, 75, 85, 0.28);
+    }
+    .btn-pri:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Tab active indicator */
+    .macro-tab.active {
+      background-color: #FF0000;
+      color: #FFFFFF;
+      border-color: #FF0000;
+      box-shadow: 0 6px 18px -4px rgba(217, 75, 85, 0.28);
+    }
+
+    /* ==================== LIGHT THEME OVERRIDES ==================== */
+    html, body, body.min-h-screen {
+      background: #FFFFFF !important;
+      color: #171717 !important;
+    }
+    body, body * {
+      color: #171717;
+    }
+    /* Replace dark surfaces with white or a very light neutral. */
+    [class*="bg-[#121212"], [class*="bg-[#18181B"],
+    [class*="bg-[#202024"], [class*="bg-[#27272A"],
+    [class*="bg-[#3F3F46"] {
+      background-color: #FFFFFF !important;
+    }
+    [class*="bg-black/70"] {
+      background-color: rgba(0,0,0,.35) !important;
+    }
+    /* Keep the PRI red accent; use black typography throughout. */
+    [class*="text-white"], [class*="text-[#F4F4F5"],
+    [class*="text-[#A1A1AA"], [class*="text-[#D4D4D8"] {
+      color: #171717 !important;
+    }
+    .exec-card, .exec-card-alt {
+      background-color: #FFFFFF !important;
+      color: #171717 !important;
+      border-color: #D4D4D4 !important;
+      box-shadow: 0 5px 18px rgba(0,0,0,.07) !important;
+    }
+    aside#sidebar {
+      background: #FFFFFF !important;
+      border-color: #D4D4D4 !important;
+    }
+    .exec-card-alt { background-color: #F7F7F7 !important; }
+    table, th, td { color: #171717 !important; }
+    [class*="border-[#3F3F46"], [class*="border-[#52525B"],
+    [class*="divide-[#3F3F46"] {
+      border-color: #D4D4D4 !important;
+    }
+    ul { list-style-color: #D4D4D4; }
+    .list-bullet { color: #D4D4D4 !important; }
+    li::marker { color: #D4D4D4 !important; }
+    kbd { background: #F3F4F6 !important; color: #171717 !important; border-color: #D4D4D4 !important; }
+    ::-webkit-scrollbar-track { background: #F5F5F5 !important; }
+    ::-webkit-scrollbar-thumb { background: #D4D4D4 !important; }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#121212] text-[#F4F4F5]">
+
+  <!-- Top Progress Bar (Rojo PRI) -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-[#27272A] z-50">
+    <div id="progressBar" class="progress-fill h-full bg-[#FF0000]" style="width: 14.28%;"></div>
+  </div>
+
+  <!-- Header Navigation Bar -->
+  <header class="sticky top-1.5 z-40 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-2">
+    <div class="exec-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+      <!-- Brand / Index Menu Button -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="menuToggleBtn" onclick="toggleSidebar()" class="btn-pri p-2 rounded-xl flex-shrink-0" title="Índice rápido" aria-label="Abrir índice">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+        </button>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="hidden sm:inline-flex w-2.5 h-2.5 rounded-full bg-[#FF0000] flex-shrink-0"></span>
+          <span class="font-bold text-sm sm:text-base text-white truncate">Corpus Noticioso Durango 2026</span>
+          <span class="hidden md:inline-flex text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#27272A] text-[#A1A1AA] border border-[#3F3F46]">Ene–Dic 2026</span>
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <span id="slideCounter" class="text-xs sm:text-sm font-bold text-white bg-[#27272A] px-3 py-1.5 rounded-xl border border-[#FF0000]/60 tabular-nums">
+          01 / 07
+        </span>
+
+        <div class="flex items-center gap-1.5">
+          <button id="prevBtn" onclick="changeSlide(-1)" class="btn-pri p-2 rounded-xl" title="Anterior (←)" aria-label="Diapositiva anterior">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button id="nextBtn" onclick="changeSlide(1)" class="btn-pri p-2 rounded-xl" title="Siguiente (→)" aria-label="Siguiente diapositiva">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <button onclick="toggleFullscreen()" class="btn-pri hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold" title="Pantalla completa">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+          </svg>
+          <span class="hidden lg:inline">Pantalla completa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide Index Sidebar Drawer -->
+  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-80 max-w-[85vw] bg-[#18181B] border-r border-[#3F3F46] shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-[#3F3F46] flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-white text-base">Índice rápido</h2>
+        <p class="text-xs text-[#A1A1AA] mt-0.5">Selecciona una diapositiva</p>
+      </div>
+      <button onclick="toggleSidebar()" class="btn-pri p-2 rounded-xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="p-3 flex-1 overflow-y-auto space-y-1.5" id="sidebarNav"></nav>
+    <div class="p-4 border-t border-[#3F3F46] bg-[#121212] text-xs text-[#A1A1AA]">
+      Usa las flechas <kbd class="px-1.5 py-0.5 bg-[#27272A] border border-[#3F3F46] rounded font-bold text-white">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#27272A] border border-[#3F3F46] rounded font-bold text-white">→</kbd> para navegar.
+    </div>
+  </aside>
+
+  <!-- Main Slide Deck Container -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
+
+    <!-- ==================== SLIDE 1: PORTADA ==================== -->
+    <section class="slide active" data-title="01. Portada Ejecutiva">
+      <div class="exec-card rounded-3xl overflow-hidden relative">
+        <!-- Decorative Top PRI Red Strip -->
+        <div class="h-2 w-full bg-[#FF0000]"></div>
+
+        <div class="p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Title & Subtitle -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF0000]/15 border border-[#FF0000] text-white text-xs sm:text-sm font-bold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-[#FF0000] animate-pulse"></span>
+              Diagnóstico de Agenda Mediática · Durango
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.1rem] font-extrabold text-white leading-[1.12] tracking-tight">
+              Análisis Mediático de <span class="text-[#FF0000]">Durango 2026</span>
+            </h1>
+
+            <div class="flex flex-wrap items-center gap-3 text-sm sm:text-base font-medium text-[#A1A1AA]">
+              <span class="inline-flex items-center gap-1.5 bg-[#27272A] border border-[#3F3F46] px-3.5 py-1.5 rounded-xl text-[#F4F4F5]">
+                <svg class="w-4 h-4 text-[#FF0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                Enero–diciembre de 2026
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-[#27272A] border border-[#3F3F46] px-3.5 py-1.5 rounded-xl text-[#F4F4F5]">
+                <svg class="w-4 h-4 text-[#FF0000]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2"/></svg>
+                Fuente: archivo de noticias proporcionado
+              </span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="goToSlide(1)" class="btn-pri inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm sm:text-base">
+                Iniciar presentación
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="goToSlide(3)" class="btn-pri inline-flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base">
+                Ir a polaridad
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Key Finding & Scope Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-6 rounded-2xl bg-[#18181B] border border-[#FF0000] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Hallazgo Clave</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FF0000] text-white text-xs font-bold">405 notas</span>
+              </div>
+              <p class="text-base sm:text-lg font-medium leading-relaxed text-white">
+                La conversación mediática sobre Durango no gira exclusivamente alrededor de la gestión gubernamental; tiene un <span class="text-[#FF0000] font-bold">componente político-electoral muy marcado</span>, asuntos financieros y controversias sobre el gobernador.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#27272A] border border-[#3F3F46] space-y-2">
+              <div class="flex items-center gap-2 text-white font-bold text-xs uppercase tracking-wider">
+                <svg class="w-4 h-4 text-[#FF0000]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Nota de Alcance
+              </div>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed">
+                El archivo contiene <strong class="text-white">títulos, fechas y palabras clave</strong>, no el texto completo de las notas. Por tanto, es un análisis de titulares y clasificación temática, no una evaluación del contenido íntegro.
+              </p>
+            </div>
+
+            <!-- Mini Stats Preview -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-[#27272A] border border-[#FF0000]/60 text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-[#FF0000]">405</div>
+                <div class="text-[11px] font-semibold text-[#A1A1AA]">Utilizables</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#27272A] border border-[#3F3F46] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-white">5</div>
+                <div class="text-[11px] font-semibold text-[#A1A1AA]">Keywords</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#27272A] border border-[#3F3F46] text-center">
+                <div class="text-xl sm:text-2xl font-extrabold text-white">11</div>
+                <div class="text-[11px] font-semibold text-[#A1A1AA]">Temáticas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: COMPOSICIÓN DEL CORPUS ==================== -->
+    <section class="slide" data-title="02. Composición del Corpus">
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Sección 01 · Base de Datos</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Composición del Corpus y Palabras Clave</h2>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-[#A1A1AA]">Total analizado: <strong class="text-white">405 registros (100%)</strong></span>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="exec-card rounded-2xl p-5 flex items-center justify-between border-l-4 border-l-[#71717A]">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Registros originales</p>
+              <p class="text-4xl font-extrabold text-white mt-1 tabular-nums">416</p>
+              <p class="text-xs text-[#A1A1AA] mt-1">Total del archivo inicial</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-[#27272A] border border-[#3F3F46] flex items-center justify-center text-[#A1A1AA]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7zM4 10h16M10 4v16"/></svg>
+            </div>
+          </div>
+
+          <div class="exec-card rounded-2xl p-5 flex items-center justify-between border-l-4 border-l-[#FF0000] ring-1 ring-[#FF0000]/40">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Registros utilizables</p>
+              <p class="text-4xl font-extrabold text-[#FF0000] mt-1 tabular-nums">405</p>
+              <p class="text-xs text-[#A1A1AA] mt-1">97.4% válidos para análisis</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-[#FF0000]/15 border border-[#FF0000]/40 flex items-center justify-center text-[#FF0000]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+          </div>
+
+          <div class="exec-card rounded-2xl p-5 flex items-center justify-between border-l-4 border-l-[#52525B]">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">Registros excluidos</p>
+              <p class="text-4xl font-extrabold text-white mt-1 tabular-nums">11</p>
+              <p class="text-xs text-[#A1A1AA] mt-1"><strong class="text-white">9</strong> «SECCIONES» + <strong class="text-white">2</strong> con fecha errónea de 2000</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-[#27272A] border border-[#3F3F46] flex items-center justify-center text-[#A1A1AA]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart + Highlight Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Bar Chart -->
+          <div class="lg:col-span-8 exec-card rounded-2xl p-5 sm:p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-white">Distribución por palabra clave</h3>
+                <p class="text-xs text-[#A1A1AA]">Notas y porcentaje sobre los 405 registros utilizables</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-[#FF0000] text-white text-xs font-bold">Total: 405</span>
+            </div>
+            <div class="relative w-full h-72 sm:h-80 flex-1">
+              <canvas id="keywordsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Highlight Panel -->
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="flex-1 rounded-2xl bg-[#18181B] border-2 border-[#FF0000] p-6 flex flex-col justify-between shadow-xl">
+              <div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#FF0000] text-white text-xs font-bold uppercase tracking-wider">Dato Destacado</span>
+                <div class="mt-4 flex items-baseline gap-2">
+                  <span class="text-5xl sm:text-6xl font-extrabold tracking-tight text-[#FF0000]">48.6%</span>
+                </div>
+                <p class="mt-3 text-sm sm:text-base text-[#F4F4F5] leading-relaxed">
+                  <strong>Esteban Villegas</strong> (99 notas) y <strong>PRI Durango</strong> (98 notas) concentran conjuntamente el 48.6% del corpus.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-[#3F3F46] text-xs text-[#A1A1AA]">
+                Revela una presencia considerable de la figura política del gobernador y de la dinámica partidista.
+              </div>
+            </div>
+
+            <div class="exec-card rounded-2xl p-4">
+              <table class="w-full text-xs sm:text-sm">
+                <thead>
+                  <tr class="text-left text-[#A1A1AA] border-b border-[#3F3F46]">
+                    <th class="pb-1.5 font-semibold">Tema macro</th>
+                    <th class="pb-1.5 font-semibold text-right">Notas</th>
+                    <th class="pb-1.5 font-semibold text-right">%</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#3F3F46]/60 text-[#F4F4F5] font-medium">
+                  <tr><td class="py-1.5">Esteban Villegas</td><td class="text-right tabular-nums">99</td><td class="text-right tabular-nums font-bold text-[#FF0000]">24.4%</td></tr>
+                  <tr><td class="py-1.5">PRI Durango</td><td class="text-right tabular-nums">98</td><td class="text-right tabular-nums font-bold text-[#FF0000]">24.2%</td></tr>
+                  <tr><td class="py-1.5">Gobierno del Estado</td><td class="text-right tabular-nums">79</td><td class="text-right tabular-nums font-bold text-white">19.5%</td></tr>
+                  <tr><td class="py-1.5">Gobernador de Durango</td><td class="text-right tabular-nums">78</td><td class="text-right tabular-nums font-bold text-white">19.3%</td></tr>
+                  <tr><td class="py-1.5">Gobierno de Durango</td><td class="text-right tabular-nums">51</td><td class="text-right tabular-nums font-bold text-white">12.6%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: DISTRIBUCIÓN TEMÁTICA ==================== -->
+    <section class="slide" data-title="03. Distribución Temática">
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Sección 02 · Clasificación de Titulares</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Distribución de las Temáticas</h2>
+          </div>
+          <span class="text-xs font-semibold text-[#A1A1AA] bg-[#202024] border border-[#3F3F46] px-3 py-1.5 rounded-xl">
+            405 registros utilizables · 1 categoría predominante por nota
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Horizontal Bar Chart -->
+          <div class="lg:col-span-8 exec-card rounded-2xl p-4 sm:p-5 flex flex-col">
+            <div class="relative w-full h-[430px] sm:h-[465px]">
+              <canvas id="themesChart"></canvas>
+            </div>
+          </div>
+
+          <!-- 3 Communication Blocks -->
+          <div class="lg:col-span-4 flex flex-col gap-3 justify-between">
+            <div class="p-4 sm:p-5 rounded-2xl bg-[#18181B] border-2 border-[#FF0000] flex-1 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF0000]">Bloque A</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FF0000] text-white text-xs font-bold">23.2%</span>
+              </div>
+              <h3 class="font-bold text-white text-base">Política y competencia electoral</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-1.5 leading-relaxed">
+                Tema dominante. Alianza <strong class="text-white">PRI-PAN</strong>, preparación para las elecciones de <strong class="text-white">2027</strong>, renovación de dirigencias, perfiles políticos y competencia frente a <strong class="text-white">Morena</strong>.
+              </p>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl exec-card flex-1 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#A1A1AA]">Bloque B</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#3F3F46] text-white text-xs font-bold">Resultados</span>
+              </div>
+              <h3 class="font-bold text-white text-base">Gestión y resultados gubernamentales</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-1.5 leading-relaxed">
+                Empleo, inversión, infraestructura, programas sociales, salud y educación. Busca mostrar <strong class="text-white">actividad, capacidad de gestión y beneficios</strong> para la población.
+              </p>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-2xl exec-card flex-1 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#A1A1AA]">Bloque C</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#3F3F46] text-white text-xs font-bold">Crítico</span>
+              </div>
+              <h3 class="font-bold text-white text-base">Problemas y controversias públicas</h3>
+              <p class="text-xs sm:text-sm text-[#A1A1AA] mt-1.5 leading-relaxed">
+                Seguridad, violencia, adeudos, finanzas, desabasto médico, irregularidades y conflictos institucionales. Introduce una <strong class="text-white">narrativa crítica</strong> sobre la administración.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: ANÁLISIS DE POLARIDAD ==================== -->
+    <section class="slide" data-title="04. Polaridad por Tema Macro">
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Sección 03 · Orientación de Titulares</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Análisis de Polaridad por Tema Macro</h2>
+          </div>
+          <span class="text-xs text-[#A1A1AA] font-medium">Porcentajes calculados dentro de cada tema macro</span>
+        </div>
+
+        <!-- Legend / Definitions -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="exec-card rounded-xl p-3.5 flex items-start gap-3">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#D4D4D8] mt-0.5 flex-shrink-0"></span>
+            <div class="text-xs leading-snug">
+              <strong class="text-white block">Positiva</strong>
+              <span class="text-[#A1A1AA]">Destaca resultados, avances, logros, anuncios favorables o reconocimientos.</span>
+            </div>
+          </div>
+          <div class="exec-card rounded-xl p-3.5 flex items-start gap-3 border border-[#FF0000]/60">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#FF0000] mt-0.5 flex-shrink-0"></span>
+            <div class="text-xs leading-snug">
+              <strong class="text-[#FF0000] block">Negativa</strong>
+              <span class="text-[#A1A1AA]">Destaca problemas, críticas, conflictos, señalamientos o cuestionamientos.</span>
+            </div>
+          </div>
+          <div class="exec-card rounded-xl p-3.5 flex items-start gap-3">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#52525B] mt-0.5 flex-shrink-0"></span>
+            <div class="text-xs leading-snug">
+              <strong class="text-white block">Neutra</strong>
+              <span class="text-[#A1A1AA]">Información descriptiva, institucional o declarativa sin orientación valorativa.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stacked Bar Chart + Data Table -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-8 exec-card rounded-2xl p-5 sm:p-6">
+            <div class="relative w-full h-80 sm:h-96">
+              <canvas id="polarityChart"></canvas>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 exec-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Tabla de Polaridad (%)</h3>
+              <table class="w-full text-xs sm:text-sm">
+                <thead>
+                  <tr class="text-left text-[#A1A1AA] border-b border-[#3F3F46]">
+                    <th class="pb-2 font-semibold">Tema macro</th>
+                    <th class="pb-2 font-semibold text-right">Pos</th>
+                    <th class="pb-2 font-semibold text-right text-[#FF0000]">Neg</th>
+                    <th class="pb-2 font-semibold text-right">Neu</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#3F3F46]/60 text-[#F4F4F5] font-medium">
+                  <tr>
+                    <td class="py-2.5">Esteban Villegas</td>
+                    <td class="text-right tabular-nums font-bold text-[#FF0000]">50.5%</td>
+                    <td class="text-right tabular-nums">5.1%</td>
+                    <td class="text-right tabular-nums text-[#A1A1AA]">44.4%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5">Gobernador</td>
+                    <td class="text-right tabular-nums">9.0%</td>
+                    <td class="text-right tabular-nums font-bold text-[#FF0000]">41.0%</td>
+                    <td class="text-right tabular-nums text-[#A1A1AA]">50.0%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5">PRI Durango</td>
+                    <td class="text-right tabular-nums">8.2%</td>
+                    <td class="text-right tabular-nums">13.3%</td>
+                    <td class="text-right tabular-nums font-bold text-[#FF0000]">78.6%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5">Gob. del Estado</td>
+                    <td class="text-right tabular-nums font-bold text-white">32.9%</td>
+                    <td class="text-right tabular-nums">21.5%</td>
+                    <td class="text-right tabular-nums text-[#A1A1AA]">45.6%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5">Gob. de Durango</td>
+                    <td class="text-right tabular-nums">15.7%</td>
+                    <td class="text-right tabular-nums font-bold text-[#FF0000]">27.5%</td>
+                    <td class="text-right tabular-nums text-[#A1A1AA]">56.9%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#18181B] border border-[#FF0000] text-xs text-[#F4F4F5] leading-relaxed">
+              <strong class="text-[#FF0000] uppercase tracking-wider block mb-1">Brecha de encuadre</strong>
+              El nombre propio registra <strong class="text-white">50.5% positiva</strong>; el cargo institucional escala a <strong class="text-[#FF0000]">41.0% negativa</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: INTERPRETACIÓN POR TEMA MACRO ==================== -->
+    <section class="slide" data-title="05. Interpretación por Tema Macro">
+      <div class="space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Sección 03 · Detalle por Keyword</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Interpretación por Tema Macro</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 1. Esteban Villegas -->
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3 border-t-4 border-t-[#FF0000]">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">1. Esteban Villegas</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FF0000] text-white text-[11px] font-bold flex-shrink-0">50.5% Pos</span>
+            </div>
+            <ul class="text-xs text-[#A1A1AA] space-y-1.5 leading-relaxed">
+              <li><strong class="text-white">Favorables:</strong> empleos e inversiones, infraestructura, apoyos sociales, seguridad y coordinación, reconocimientos.</li>
+              <li><strong class="text-white">Cuestionamientos:</strong> finanzas estatales, ejercicio de funciones, extorsiones y controversias políticas.</li>
+            </ul>
+            <p class="mt-auto pt-2.5 border-t border-[#3F3F46] text-xs text-[#F4F4F5]">
+              <strong>Lectura:</strong> su nombre proyecta principalmente actividad, gestión y resultados.
+            </p>
+          </div>
+
+          <!-- 2. Gobernador de Durango -->
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3 border-t-4 border-t-[#FF0000]">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">2. Gobernador de Durango</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FF0000] text-white text-[11px] font-bold flex-shrink-0">41.0% Neg</span>
+            </div>
+            <ul class="text-xs text-[#A1A1AA] space-y-1.5 leading-relaxed">
+              <li><span class="list-bullet">•</span> Fallecimiento de cinco bebés en el IMSS y diferencias entre autoridades.</li>
+              <li><span class="list-bullet">•</span> Revisión de su visa estadounidense y actividades musicales.</li>
+              <li><span class="list-bullet">•</span> Cuestionamientos sobre gestión financiera y confrontaciones políticas.</li>
+            </ul>
+            <p class="mt-auto pt-2.5 border-t border-[#3F3F46] text-xs text-[#F4F4F5]">
+              <strong>Lectura:</strong> al buscar el cargo institucional, la cobertura se vuelve más crítica.
+            </p>
+          </div>
+
+          <!-- 3. PRI Durango -->
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3 border-t-4 border-t-[#71717A]">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">3. PRI Durango</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#27272A] border border-[#FF0000] text-[#FF0000] text-[11px] font-bold flex-shrink-0">78.6% Neu</span>
+            </div>
+            <ul class="text-xs text-[#A1A1AA] space-y-1.5 leading-relaxed">
+              <li><span class="list-bullet">•</span> Alianza PRI-PAN, renovación de dirigencias y preparación 2027.</li>
+              <li><span class="list-bullet">•</span> Aspirantes, perfiles políticos y presencia electoral.</li>
+              <li><span class="list-bullet">•</span> Posicionamientos frente a Morena.</li>
+            </ul>
+            <p class="mt-auto pt-2.5 border-t border-[#3F3F46] text-xs text-[#F4F4F5]">
+              <strong>Lectura:</strong> información organizativa y de movimientos políticos más que evaluación de desempeño.
+            </p>
+          </div>
+
+          <!-- 4. Gobierno del Estado -->
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3 border-t-4 border-t-[#71717A]">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">4. Gobierno del Estado</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#3F3F46] text-white text-[11px] font-bold flex-shrink-0">32.9% Pos</span>
+            </div>
+            <ul class="text-xs text-[#A1A1AA] space-y-1.5 leading-relaxed">
+              <li><strong class="text-white">Positivos:</strong> uniformes y útiles, vivienda, inversiones y empleos, infraestructura hidráulica, seguridad y programas sociales.</li>
+              <li><strong class="text-[#FF0000]">Negativos (21.5%):</strong> adeudos a proveedores, recortes, irregularidades financieras y problemas administrativos.</li>
+            </ul>
+            <p class="mt-auto pt-2.5 border-t border-[#3F3F46] text-xs text-[#F4F4F5]">
+              <strong>Lectura:</strong> narrativa de resultados que convive con cuestionamientos financieros.
+            </p>
+          </div>
+
+          <!-- 5. Gobierno de Durango -->
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3 border-t-4 border-t-[#71717A] md:col-span-2 lg:col-span-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">5. Gobierno de Durango</h3>
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FF0000] text-white text-[11px] font-bold">27.5% Neg</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#3F3F46] text-white text-[11px] font-bold">15.7% Pos</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#A1A1AA] leading-relaxed">
+              <ul class="space-y-1">
+                <li><span class="list-bullet">•</span> Adeudos a proveedores y trabajadores.</li>
+                <li><span class="list-bullet">•</span> Atención a colectivos y demandas ciudadanas.</li>
+                <li><span class="list-bullet">•</span> Servicios médicos.</li>
+              </ul>
+              <ul class="space-y-1">
+                <li><span class="list-bullet">•</span> Seguridad y hechos delictivos.</li>
+                <li><span class="list-bullet">•</span> Trámites y servicios públicos.</li>
+                <li><span class="list-bullet">•</span> Administración municipal y estatal.</li>
+              </ul>
+            </div>
+            <p class="mt-auto pt-2.5 border-t border-[#3F3F46] text-xs text-[#F4F4F5]">
+              <strong>Lectura:</strong> orientación más vinculada con problemas concretos de la administración pública y las demandas ciudadanas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 5 NARRATIVAS PRINCIPALES ==================== -->
+    <section class="slide" data-title="06. 5 Narrativas Principales">
+      <div class="space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Sección 04 · ¿Qué se estuvo transmitiendo sobre Durango?</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Las 5 Narrativas Principales</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="exec-card rounded-2xl p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-[#FF0000] text-white font-extrabold flex items-center justify-center text-sm">01</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA] bg-[#27272A] px-2.5 py-1 rounded-full border border-[#3F3F46]">Gestión</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">Durango como gobierno de resultados</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">
+              Comunicación reiterada sobre empleo, inversiones, infraestructura, vivienda, educación y programas sociales para posicionar a una administración activa.
+            </p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-[#FF0000] text-white font-extrabold flex items-center justify-center text-sm">02</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA] bg-[#27272A] px-2.5 py-1 rounded-full border border-[#3F3F46]">Política</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">La alianza PRI-PAN como eje político</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">
+              La preparación electoral de <strong class="text-white">2027</strong> ocupa un lugar central (reorganización y candidaturas) y permea incluso en búsquedas gubernamentales.
+            </p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-[#FF0000] text-white font-extrabold flex items-center justify-center text-sm">03</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#FF0000] bg-[#FF0000]/15 px-2.5 py-1 rounded-full border border-[#FF0000]/40">Vulnerabilidad</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">Las finanzas públicas como punto de vulnerabilidad</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">
+              Adeudos a proveedores, obligaciones con trabajadores, recortes y cuestionamientos al manejo de recursos contrastan con los mensajes de inversión.
+            </p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-6 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-[#FF0000] text-white font-extrabold flex items-center justify-center text-sm">04</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#A1A1AA] bg-[#27272A] px-2.5 py-1 rounded-full border border-[#3F3F46]">Dualidad</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">La seguridad como elemento de legitimación (y cuestionamientos)</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">
+              Funciona a la vez como argumento de resultados (coordinación federal, equipamiento, reducción de delitos) y como fuente de críticas (violencia y extorsiones).
+            </p>
+          </div>
+
+          <div class="md:col-span-2 lg:col-span-2 rounded-2xl bg-[#18181B] border-2 border-[#FF0000] p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-xl">
+            <div class="w-12 h-12 rounded-2xl bg-[#FF0000] text-white font-extrabold flex items-center justify-center text-lg flex-shrink-0">05</div>
+            <div class="space-y-2 flex-1">
+              <h3 class="text-lg sm:text-xl font-bold text-white">Esteban Villegas como principal protagonista</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-[#27272A] border border-[#3F3F46]">
+                  <span class="text-xs font-bold text-[#D4D4D8] uppercase tracking-wider">Por su nombre</span>
+                  <p class="text-xs sm:text-sm text-[#F4F4F5] mt-1">Predominan resultados favorables (<strong class="text-[#FF0000]">50.5%</strong>) y actividad gubernamental.</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#27272A] border border-[#FF0000]">
+                  <span class="text-xs font-bold text-[#FF0000] uppercase tracking-wider">Por su cargo</span>
+                  <p class="text-xs sm:text-sm text-[#F4F4F5] mt-1">Escala considerablemente la presencia de controversias (<strong class="text-[#FF0000]">41.0% neg.</strong>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: CONCLUSIONES EJECUTIVAS ==================== -->
+    <section class="slide" data-title="07. Conclusiones Ejecutivas">
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#FF0000]">Sección 05 · Cierre</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Conclusiones Ejecutivas</h2>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-[#A1A1AA]">6 hallazgos clave · Ene–Dic 2026</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3">
+            <span class="text-3xl font-extrabold text-[#FF0000] tabular-nums">01</span>
+            <h3 class="font-bold text-white text-base">Conversación política dominante</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">Casi una cuarta parte de los registros (<strong class="text-[#FF0000]">23.2%</strong>) corresponde a política electoral y vida partidista.</p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3">
+            <span class="text-3xl font-extrabold text-[#FF0000] tabular-nums">02</span>
+            <h3 class="font-bold text-white text-base">Imagen diferenciada de Villegas</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">Su nombre proyecta orientación favorable (<strong class="text-[#FF0000]">50.5%</strong>); su cargo de gobernador concentra controversias (<strong class="text-[#FF0000]">41.0%</strong>).</p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3">
+            <span class="text-3xl font-extrabold text-[#FF0000] tabular-nums">03</span>
+            <h3 class="font-bold text-white text-base">PRI en clave organizativa</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">Conversación predominantemente neutra (<strong class="text-[#FF0000]">78.6%</strong>), centrada en la alianza con el PAN y las elecciones de 2027.</p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3">
+            <span class="text-3xl font-extrabold text-[#FF0000] tabular-nums">04</span>
+            <h3 class="font-bold text-white text-base">Finanzas públicas: flanco crítico</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">Los adeudos y cuestionamientos administrativos contrastan con los mensajes de crecimiento e inversión.</p>
+          </div>
+
+          <div class="exec-card rounded-2xl p-5 flex flex-col gap-3">
+            <span class="text-3xl font-extrabold text-[#FF0000] tabular-nums">05</span>
+            <h3 class="font-bold text-white text-base">Promoción de resultados</h3>
+            <p class="text-sm text-[#A1A1AA] leading-relaxed">Obras, empleos, programas sociales y seguridad son los principales elementos de la comunicación gubernamental.</p>
+          </div>
+
+          <div class="rounded-2xl p-5 flex flex-col gap-3 bg-[#18181B] border-2 border-[#FF0000]">
+            <span class="text-3xl font-extrabold text-[#FF0000] tabular-nums">06</span>
+            <h3 class="font-bold text-white text-base">Tensión entre dos relatos</h3>
+            <p class="text-sm text-[#F4F4F5] leading-relaxed">Un gobierno que presenta avances y resultados frente a una administración que enfrenta problemas financieros, cuestionamientos y demandas ciudadanas.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-[#A1A1AA]">
+          <span>Análisis preliminar basado en <strong class="text-white">405 titulares utilizables</strong> (archivo ene–dic 2026).</span>
+          <button onclick="goToSlide(0)" class="btn-pri inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Volver al inicio
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Slide Dots Indicator -->
+  <footer class="w-full max-w-7xl mx-auto px-4 pb-4 flex items-center justify-center gap-2">
+    <div id="slideDots" class="flex items-center gap-2"></div>
+  </footer>
+
+  <script>
+    Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'Google Sans', 'Plus Jakarta Sans', sans-serif";
+    Chart.defaults.color = '#171717';
+
+    // ==================== SLIDE DECK ENGINE ====================
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const sidebarNav = document.getElementById('sidebarNav');
+    const slideDots = document.getElementById('slideDots');
+
+    slides.forEach((slide, idx) => {
+      const title = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
+      const btn = document.createElement('button');
+      btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#F4F4F5] hover:bg-[#27272A] transition-colors flex items-center justify-between';
+      btn.innerHTML = `<span class="truncate">${title}</span>`;
+      btn.onclick = () => {
+        goToSlide(idx);
+        toggleSidebar();
+      };
+      sidebarNav.appendChild(btn);
+
+      const dot = document.createElement('button');
+      dot.className = 'h-2 rounded-full transition-all duration-300 bg-[#3F3F46] w-2';
+      dot.setAttribute('aria-label', `Ir a diapositiva ${idx + 1}`);
+      dot.onclick = () => goToSlide(idx);
+      slideDots.appendChild(dot);
+    });
+
+    function updateDeckUI() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+
+      const num = String(currentSlide + 1).padStart(2, '0');
+      const tot = String(totalSlides).padStart(2, '0');
+      document.getElementById('slideCounter').textContent = `${num} / ${tot}`;
+      document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+      Array.from(sidebarNav.children).forEach((btn, i) => {
+        if (i === currentSlide) {
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold bg-[#FF0000] text-white transition-colors flex items-center justify-between';
+        } else {
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#F4F4F5] hover:bg-[#27272A] transition-colors flex items-center justify-between';
+        }
+      });
+
+      Array.from(slideDots.children).forEach((dot, i) => {
+        dot.className = i === currentSlide
+          ? 'h-2 rounded-full transition-all duration-300 bg-[#FF0000] w-7'
+          : 'h-2 rounded-full transition-all duration-300 bg-[#3F3F46] hover:bg-[#71717A] w-2';
+      });
+
+      setTimeout(() => {
+        Object.values(Chart.instances).forEach(ch => ch.resize());
+      }, 60);
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 0 && next < totalSlides) {
+        currentSlide = next;
+        updateDeckUI();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateDeckUI();
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      const isOpen = !sidebar.classList.contains('-translate-x-full');
+      sidebar.classList.toggle('-translate-x-full', isOpen);
+      overlay.classList.toggle('hidden', isOpen);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // ==================== CHART 1: KEYWORDS (SLIDE 2) ====================
+    new Chart(document.getElementById('keywordsChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Esteban Villegas',
+          'PRI Durango',
+          'Gobierno del Estado',
+          'Gobernador de Durango',
+          'Gobierno de Durango'
+        ],
+        datasets: [{
+          label: 'Notas',
+          data: [99, 98, 79, 78, 51],
+          backgroundColor: ['#FF0000', '#FF0000', '#71717A', '#52525B', '#3F3F46'],
+          borderRadius: 10,
+          barPercentage: 0.68
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { right: 105, left: 4 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#18181B',
+            borderColor: '#3F3F46',
+            borderWidth: 1,
+            titleColor: '#FFFFFF',
+            bodyColor: '#F4F4F5',
+            callbacks: {
+              label: (ctx) => {
+                const pcts = ['24.4%', '24.2%', '19.5%', '19.3%', '12.6%'];
+                return ` ${ctx.raw} notas (${pcts[ctx.dataIndex]})`;
+              }
+            }
+          },
+          datalabels: {
+            anchor: 'end',
+            align: 'right',
+            offset: 8,
+            color: (ctx) => ctx.dataIndex <= 1 ? '#FF0000' : '#F4F4F5',
+            font: { size: 14, weight: '800' },
+            formatter: (val, ctx) => {
+              const pcts = ['24.4%', '24.2%', '19.5%', '19.3%', '12.6%'];
+              return `${val} (${pcts[ctx.dataIndex]})`;
+            }
+          }
+        },
+        scales: {
+          x: { display: false, max: 118 },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#171717', font: { size: 13.5, weight: '700' } }
+          }
+        }
+      }
+    });
+
+    // ==================== CHART 2: THEMES (SLIDE 3) ====================
+    const themePcts = ['23.2%', '12.6%', '11.9%', '9.9%', '8.1%', '7.7%', '6.9%', '6.7%', '6.4%', '4.7%', '2.0%'];
+    new Chart(document.getElementById('themesChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Política electoral y vida partidista',
+          'Otros e información general',
+          'Seguridad, justicia y violencia',
+          'Empleo, inversión y economía',
+          'Finanzas públicas, deuda y presupuesto',
+          'Gobernanza y relaciones institucionales',
+          'Salud y servicios médicos',
+          'Obra pública, agua y vivienda',
+          'Programas sociales y atención ciudadana',
+          'Educación, juventud, cultura y deporte',
+          'Medio ambiente, campo y turismo'
+        ],
+        datasets: [{
+          label: 'Notas',
+          data: [94, 51, 48, 40, 33, 31, 28, 27, 26, 19, 8],
+          backgroundColor: [
+            '#FF0000', '#71717A', '#71717A', '#52525B', '#52525B',
+            '#52525B', '#52525B', '#3F3F46', '#3F3F46', '#3F3F46', '#3F3F46'
+          ],
+          borderRadius: 8,
+          barPercentage: 0.72
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { right: 98, left: 2 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#18181B',
+            borderColor: '#3F3F46',
+            borderWidth: 1,
+            callbacks: {
+              label: (ctx) => ` ${ctx.raw} notas (${themePcts[ctx.dataIndex]})`
+            }
+          },
+          datalabels: {
+            anchor: 'end',
+            align: 'right',
+            offset: 8,
+            color: (ctx) => ctx.dataIndex === 0 ? '#FF0000' : '#F4F4F5',
+            font: { size: 13.5, weight: '800' },
+            formatter: (val, ctx) => `${val} (${themePcts[ctx.dataIndex]})`
+          }
+        },
+        scales: {
+          x: { display: false, max: 114 },
+          y: {
+            grid: { display: false },
+            ticks: { color: '#171717', font: { size: 12.5, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    // ==================== CHART 3: POLARITY 100% STACKED (SLIDE 4) ====================
+    new Chart(document.getElementById('polarityChart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Esteban Villegas',
+          'Gobernador de Durango',
+          'PRI Durango',
+          'Gobierno del Estado',
+          'Gobierno de Durango'
+        ],
+        datasets: [
+          {
+            label: 'Positiva',
+            data: [50.5, 9.0, 8.2, 32.9, 15.7],
+            backgroundColor: '#39A978',
+            borderRadius: { topLeft: 8, bottomLeft: 8 }
+          },
+          {
+            label: 'Negativa',
+            data: [5.1, 41.0, 13.3, 21.5, 27.5],
+            backgroundColor: '#FF0000'
+          },
+          {
+            label: 'Neutra',
+            data: [44.4, 50.0, 78.6, 45.6, 56.9],
+            backgroundColor: '#33363D',
+            borderRadius: { topRight: 8, bottomRight: 8 }
+          }
+        ]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: '#171717',
+              font: { size: 13.5, weight: '700' },
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 18
+            }
+          },
+          tooltip: {
+            backgroundColor: '#18181B',
+            borderColor: '#3F3F46',
+            borderWidth: 1,
+            callbacks: {
+              label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%`
+            }
+          },
+          datalabels: {
+            color: '#FFFFFF',
+            textStrokeColor: (ctx) => ctx.datasetIndex === 1 ? '#FF0000' : (ctx.datasetIndex === 2 ? '#24272D' : '#287A58'),
+            textStrokeWidth: 1.5,
+            font: { size: 13.5, weight: '800' },
+            formatter: (val) => `${val}%`,
+            display: (ctx) => ctx.dataset.data[ctx.dataIndex] >= 5.0
+          }
+        },
+        scales: {
+          x: {
+            stacked: true,
+            max: 100,
+            grid: { color: '#E5E5E5' },
+            ticks: {
+              callback: (v) => `${v}%`,
+              font: { size: 12, weight: '600' },
+              color: '#525252'
+            }
+          },
+          y: {
+            stacked: true,
+            grid: { display: false },
+            ticks: { color: '#171717', font: { size: 13.5, weight: '700' } }
+          }
+        }
+      }
+    });
+
+    // Initialize Deck
+    updateDeckUI();
+  </script>
+</body>
+</html>
